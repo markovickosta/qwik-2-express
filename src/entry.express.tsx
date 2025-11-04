@@ -8,11 +8,11 @@
  *
  */
 import {
-  createQwikCity,
+  createQwikRouter,
   type PlatformNode,
-} from "@builder.io/qwik-city/middleware/node";
+} from "@qwik.dev/router/middleware/node";
 import "dotenv/config";
-import qwikCityPlan from "@qwik-city-plan";
+import qwikRouterConfig from "@qwik-router-config";
 import render from "./entry.ssr";
 import express from "express";
 import { fileURLToPath } from "node:url";
@@ -31,9 +31,9 @@ const assetsDir = join(distDir, "assets");
 const PORT = process.env.PORT ?? 3000;
 
 // Create the Qwik City Node middleware
-const { router, notFound } = createQwikCity({
+const { router, notFound } = createQwikRouter({
   render,
-  qwikCityPlan,
+  qwikRouterConfig,
   // getOrigin(req) {
   //   // If deploying under a proxy, you may need to build the origin from the request headers
   //   // https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Forwarded-Proto
@@ -56,7 +56,7 @@ const app = express();
 app.use(`/build`, express.static(buildDir, { immutable: true, maxAge: "1y" }));
 app.use(
   `/assets`,
-  express.static(assetsDir, { immutable: true, maxAge: "1y" }),
+  express.static(assetsDir, { immutable: true, maxAge: "1y" })
 );
 app.use(express.static(distDir, { redirect: false }));
 
@@ -68,6 +68,5 @@ app.use(notFound);
 
 // Start the express server
 app.listen(PORT, () => {
-  /* eslint-disable */
   console.log(`Server started: http://localhost:${PORT}/`);
 });
