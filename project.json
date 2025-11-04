@@ -1,0 +1,58 @@
+{
+  "name": "my-qwik-empty-starter",
+  "$schema": "node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "src",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "executor": "qwik-nx:build",
+      "options": {
+        "tsConfig": "tsconfig.json",
+        "runSequence": [
+          "my-qwik-empty-starter:build.client",
+          "my-qwik-empty-starter:build.ssr"
+        ]
+      }
+    },
+    "build.client": {
+      "executor": "@nx/vite:build",
+      "options": {
+        "outputPath": "dist"
+      }
+    },
+    "build.ssr": {
+      "executor": "qwik-nx:build",
+      "options": {
+        "tsConfig": "tsconfig.json",
+        "runSequence": [
+          "my-qwik-empty-starter:build.preview",
+          "my-qwik-empty-starter:build.server"
+        ]
+      }
+    },
+    "build.preview": {
+      "executor": "@nx/vite:build",
+      "options": {
+        "outputPath": "dist",
+        "ssr": "src/entry.preview.tsx"
+      }
+    },
+    "build.server": {
+      "executor": "@nx/vite:build",
+      "options": {
+        "outputPath": "server/dist",
+        "configFile": "adapters/express/vite.config.ts"
+      }
+    },
+    "dev": {
+      "executor": "@nx/vite:dev-server",
+      "options": {
+        "mode": "ssr"
+      }
+    },
+    "preview": {
+      "executor": "@nx/vite:preview-server",
+      "options": {}
+    }
+  }
+}
